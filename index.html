@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Erlachring – Prolog</title>
 <meta name="claude:search" content="Mobiles Web-App-Spiel im Elden-Ring-Stil: Prolog eines Outdoor-Rätselspiels mit Titelbild, Erzähltext, Namenseingabe und einem Chat mit der Gnade. Dunkles, goldenes Fantasy-Design, ähnlich einem Videospiel-Intro.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
@@ -157,9 +157,9 @@ button,.chip,.slot,.fbtn{touch-action:manipulation}
 
 <section class="screen" id="s-name">
   <label for="name">Nenne deinen Namen, Befleckter.</label>
-  <form id="nform" action="#" style="display:contents" novalidate><input id="name" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" maxlength="24" spellcheck="false" aria-describedby="err">
+  <form id="nform" action="#" style="display:flex;flex-direction:column;align-items:center;width:100%" novalidate><input id="name" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" maxlength="24" spellcheck="false" aria-describedby="err">
   <p class="err" id="err" role="alert"></p>
-  <button class="btn" id="nameBtn" type="submit">BESTÄTIGEN</button></form>
+  <button class="btn" id="nameBtn" type="submit">BESTÄTIGEN</button><p id="ver" style="margin-top:18px;font:.6rem sans-serif;opacity:.45;color:#9aa">Version 7</p></form>
 </section>
 
 <section class="screen" id="s-gnade">
@@ -347,6 +347,11 @@ button,.chip,.slot,.fbtn{touch-action:manipulation}
   }
   var lastSub=0;
   function trySubmit(e){if(e&&e.preventDefault)e.preventDefault();var t=Date.now();if(t-lastSub<600)return;lastSub=t;try{$('name').blur()}catch(x){}submitName()}
+  window.addEventListener('error',function(ev){try{$('err').textContent='Fehler: '+(ev.message||'?')+' (Z.'+(ev.lineno||'?')+')'}catch(x){}});
+  function press(){var b=$('nameBtn');b.style.filter='brightness(1.4)';setTimeout(function(){b.style.filter=''},250)}
+  $('nameBtn').addEventListener('pointerdown',press);
+  $('nameBtn').addEventListener('pointerup',trySubmit);
+  $('name').addEventListener('keydown',function(e){if(e.key==='Enter'||e.keyCode===13)trySubmit(e)});
   $('nform').addEventListener('submit',trySubmit);
   $('nameBtn').addEventListener('click',trySubmit);
   $('nameBtn').addEventListener('touchend',trySubmit);
