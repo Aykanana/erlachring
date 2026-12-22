@@ -159,7 +159,7 @@ button,.chip,.slot,.fbtn{touch-action:manipulation}
   <label for="name">Nenne deinen Namen, Befleckter.</label>
   <form id="nform" action="#" style="display:flex;flex-direction:column;align-items:center;width:100%" novalidate><input id="name" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" maxlength="24" spellcheck="false" aria-describedby="err">
   <p class="err" id="err" role="alert"></p>
-  <button class="btn" id="nameBtn" type="submit">BESTÄTIGEN</button><p id="ver" style="margin-top:18px;font:.6rem sans-serif;opacity:.45;color:#9aa">Version 7</p></form>
+  <button class="btn" id="nameBtn" type="submit">BESTÄTIGEN</button><p id="ver" style="margin-top:18px;font:.6rem sans-serif;opacity:.45;color:#9aa">Version 8</p></form>
 </section>
 
 <section class="screen" id="s-gnade">
@@ -305,8 +305,8 @@ button,.chip,.slot,.fbtn{touch-action:manipulation}
   var bg=$('bg');
   function scene(i){bg.style.setProperty('--sc',scs[i]);bg.style.setProperty('--op',ops[i])}
   var hero="Michael",ST={};
-  var H=[],skipH=false,NOBACK=['s-title','s-lore','s-name','s-gnade','s-st1'];
-  function show(id){var cur=document.querySelector('.screen.on');if(cur&&cur.id!==id&&!skipH)H.push(cur.id);var s=document.querySelectorAll('.screen');for(var i=0;i<s.length;i++)s[i].classList.remove('on');$(id).classList.add('on');$('back').classList.toggle('hid',NOBACK.indexOf(id)>=0)}
+  var HIST=[],skipH=false,NOBACK=['s-title','s-lore','s-name','s-gnade','s-st1'];
+  function show(id){var cur=document.querySelector('.screen.on');if(cur&&cur.id!==id&&!skipH)HIST.push(cur.id);var s=document.querySelectorAll('.screen');for(var i=0;i<s.length;i++)s[i].classList.remove('on');$(id).classList.add('on');$('back').classList.toggle('hid',NOBACK.indexOf(id)>=0)}
 
   // Titel -> Lore
   $('s-title').addEventListener('click',function(){show('s-lore');nextLore();try{var seq=!introPlayed;Snd.stop();if(seq){introPlayed=true;Snd.play('aui',function(){Snd.play('au0')})}else Snd.play('au0')}catch(e){}});
@@ -512,7 +512,7 @@ button,.chip,.slot,.fbtn{touch-action:manipulation}
     var ov=$('up').classList.contains('on')||$('rise').classList.contains('on');
     $('up').classList.remove('on');$('rise').classList.remove('on');$('died').classList.remove('on');
     Snd.stop();if(ov)return;
-    var prev=H.pop();if(!prev)return;skipH=true;go(prev);skipH=false});
+    var prev=HIST.pop();if(!prev)return;skipH=true;go(prev);skipH=false});
   ST={go:function(){go('s-st1')}};
 })();
 </script>
