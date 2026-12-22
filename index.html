@@ -157,9 +157,9 @@ button,.chip,.slot,.fbtn{touch-action:manipulation}
 
 <section class="screen" id="s-name">
   <label for="name">Nenne deinen Namen, Befleckter.</label>
-  <input id="name" type="text" autocomplete="off" autocapitalize="words" maxlength="24" spellcheck="false" aria-describedby="err">
+  <form id="nform" action="#" style="display:contents" novalidate><input id="name" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" maxlength="24" spellcheck="false" aria-describedby="err">
   <p class="err" id="err" role="alert"></p>
-  <button class="btn" id="nameBtn">BESTÄTIGEN</button>
+  <button class="btn" id="nameBtn" type="submit">BESTÄTIGEN</button></form>
 </section>
 
 <section class="screen" id="s-gnade">
@@ -339,10 +339,18 @@ button,.chip,.slot,.fbtn{touch-action:manipulation}
       return}
     $('err').textContent='';hero='Michael';
     try{localStorage.setItem('erlachring-name',hero)}catch(e){}
-    scene(0);Snd.stop();show('s-gnade');playChat();Snd.play('au2');
+    show('s-gnade');
+    try{scene(0)}catch(e){}
+    try{Snd.stop()}catch(e){}
+    try{playChat()}catch(e){}
+    try{Snd.play('au2')}catch(e){}
   }
-  $('nameBtn').addEventListener('click',submitName);
-  $('name').addEventListener('keydown',function(e){if(e.key==='Enter')submitName()});
+  var lastSub=0;
+  function trySubmit(e){if(e&&e.preventDefault)e.preventDefault();var t=Date.now();if(t-lastSub<600)return;lastSub=t;try{$('name').blur()}catch(x){}submitName()}
+  $('nform').addEventListener('submit',trySubmit);
+  $('nameBtn').addEventListener('click',trySubmit);
+  $('nameBtn').addEventListener('touchend',trySubmit);
+  $('name').setAttribute('enterkeyhint','go');
 
   // Chat mit der Gnade
   function playChat(){
